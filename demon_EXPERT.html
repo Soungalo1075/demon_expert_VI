@@ -162,6 +162,47 @@ button:hover{
     transform:translateY(-3px);
     box-shadow:0 8px 25px rgba(37,99,235,0.6);
 }
+        @media screen and (max-width: 768px) {
+
+    .conteneur{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .gauche{
+        width: 100%;
+        align-items: center;
+    }
+
+    .droite{
+        width: 90%;
+        max-width: 100%;
+        margin-top: 20px;
+    }
+
+    .image-jeu{
+        width: 180px;
+    }
+
+    button{
+        width: 220px;
+    }
+
+    .header{
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+    }
+
+    .logo{
+        font-size: 30px;
+    }
+
+    .expert{
+        font-size: 16px;
+    }
+}
+        
 </style>
 
 <script>
