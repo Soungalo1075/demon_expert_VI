@@ -6,6 +6,19 @@
 
 
 <body>
+    <div class="message-expert">
+
+    <div class="status"></div>
+
+    <div class="message-contenu">
+        <h3>Message d'expert</h3>
+
+        <p>
+            Bienvenue sur OPEN BOX. Tous les services sont actuellement
+            opérationnels. Mais pour des raisons de securite le lien de téléchargement de gta 5 est temporairement désactivés. Veuillez patienter jusqu'à ce que on réactive le lien. Merci pour votre compréhension.
+    </div>
+
+</div>
     <div class="header">
     <span class="logo">OPEN BOX !</span>
     <span class="expert">BY EXPERT</span>
@@ -33,36 +46,69 @@
 
     <div class="droite">
         <p>
-            <i>
-            1. Téléchargez d'abord l'émulateur PS3. Une fois le fichier téléchargé,
-            extrayez son contenu avec WinRAR ou 7-Zip dans un dossier de votre choix.
-            Ouvrez ensuite ce dossier et lancez l'exécutable de l'émulateur.
+<i>
 
-            <br><br>
+Bienvenue sur OPEN BOX.
 
-            2. Téléchargez ensuite le fichier du jeu. Après le téléchargement,
-            extrayez également l'archive dans un dossier distinct.
+Cette page vous permet d'accéder rapidement aux ressources nécessaires pour utiliser l'émulateur RPCS3.<br>
 
-            <br><br>
+1. Cliquez sur « Émulateur PS3 » afin d'accéder au site officiel de RPCS3.<br>
 
-            3. Un émulateur est un programme qui reproduit le fonctionnement
-            d'une console sur un ordinateur. Il permet à votre PC d'exécuter
-            des logiciels prévus pour une autre plateforme.
+2. Téléchargez la version correspondant à votre système d'exploitation puis extrayez l'archive téléchargée dans le dossier de votre choix.<br>
 
-            <br><br>
+3. Lancez RPCS3 depuis le fichier exécutable situé dans le dossier extrait. Aucune installation complexe n'est nécessaire.<br>
 
-            4. Une fois l'émulateur ouvert, utilisez les options prévues par
-            celui-ci pour charger les contenus compatibles que vous possédez
-            légalement. Vérifiez également que votre ordinateur respecte les
-            exigences matérielles de l'émulateur pour obtenir de bonnes
-            performances.
-            </i>
-        </p>
+4. Vérifiez que votre ordinateur possède suffisamment de mémoire, un processeur récent et des pilotes graphiques à jour afin d'obtenir les meilleures performances.<br>
+
+5. Utilisez toujours des contenus obtenus légalement et compatibles avec l'émulateur.<br>
+
+OPEN BOX est un projet communautaire et open source. Les suggestions, pull requests et améliorations sont les bienvenues afin de faire évoluer le site et d'offrir une meilleure expérience aux utilisateurs.
+
+</i>
+</p>
     </div>
 
 </div>
 
 <style>
+    .message-expert{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:15px;
+
+    padding:15px;
+    margin-bottom:25px;
+
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+
+.status{
+    width:18px;
+    height:18px;
+    border-radius:50%;
+
+    background:#ef7244;
+
+    box-shadow:
+        0 0 5px #ef4444,
+        0 0 15px #ef4444,
+        0 0 25px #ef4444;
+}
+
+.message-contenu h3{
+    margin:0;
+    color:#60a5fa;
+}
+
+.message-contenu p{
+    margin:5px 0 0 0;
+}
     .header{
     display:flex;
     align-items:center;
@@ -78,7 +124,27 @@
     text-shadow:
         0 0 10px #3b82f6,
         0 0 20px #3b82f6,
-        0 0 40px #3b82f6;
+        0 0 40px #3b82f6,
+        0 0 80px #3b82f6;
+    animation: flicker 3s infinite;
+}
+
+@keyframes flicker{
+    0%,18%,22%,25%,53%,57%,100%{
+        opacity:1;
+    }
+
+    20%,24%,55%{
+        opacity:0.2;
+    }
+
+    21%,56%{
+        opacity:0.6;
+    }
+
+    23%{
+        opacity:0.1;
+    }
 }
 
 .expert{
@@ -162,56 +228,39 @@ button:hover{
     transform:translateY(-3px);
     box-shadow:0 8px 25px rgba(37,99,235,0.6);
 }
-        @media screen and (max-width: 768px) {
-
-    .conteneur{
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .gauche{
-        width: 100%;
-        align-items: center;
-    }
-
-    .droite{
-        width: 90%;
-        max-width: 100%;
-        margin-top: 20px;
-    }
-
-    .image-jeu{
-        width: 180px;
-    }
-
-    button{
-        width: 220px;
-    }
-
-    .header{
-        flex-direction: column;
-        text-align: center;
-        gap: 5px;
-    }
-
-    .logo{
-        font-size: 30px;
-    }
-
-    .expert{
-        font-size: 16px;
-    }
-}
 </style>
+<button id="partager">
+    📤 Partager le site
+</button>
 
 <script>
+    document.getElementById("partager").addEventListener("click", async () => {
+
+    if (navigator.share) {
+
+        await navigator.share({
+            title: "OPEN BOX",
+            text: "Téléchargez vos jeux et outils préférés.",
+            url: window.location.href
+        });
+
+    } else {
+
+        navigator.clipboard.writeText(window.location.href);
+
+        alert("Lien copié dans le presse-papiers !");
+    }
+
+});
 document.getElementById("telecharger").addEventListener("click", function() {
-    window.open("VOTRE_LIEN_DU_JEU", "_blank");
+    window.open(" https://dlc.coolrom.com/roms/ps3/Grand%20Theft%20Auto%20V.7z/DrxFyiEfffQhYtXoQV3e-_Pvub2WDn-_Y1k8PFow-U0/1797334673/1024/1/?r=%2Froms%2Fps3%2F71044%2FGrand_Theft_Auto_V.php", "_blank");
 });
 
 document.getElementById("emulateur").addEventListener("click", function() {
-    window.open("VOTRE_LIEN_EMULATEUR", "_blank");
+    window.open("https://rpcs3.net/download", "_blank");
 });
+
 </script>
+
 
 </body>
