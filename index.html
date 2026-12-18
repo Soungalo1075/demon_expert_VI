@@ -17,7 +17,8 @@
 
         <p>
             Bienvenue sur OPEN BOX. Tous les services sont actuellement
-            opérationnels. Mais pour des raisons de securite le lien de téléchargement de gta 5 est temporairement désactivés. Veuillez patienter jusqu'à ce que on réactive le lien. Merci pour votre compréhension.
+            opérationnels. Mais pour des raisons de sécurité, le lien de téléchargement de GTA V est temporairement désactivé. Veuillez patienter jusqu'à sa réactivation. Merci pour votre compréhension.
+        </p>
     </div>
 
 </div>
@@ -36,7 +37,7 @@
             class="image-jeu"
         >
 
-        <button id="telecharger">
+        <button id="telecharger" disabled title="Lien temporairement désactivé">
             Télécharger GTA V
         </button>
 
@@ -157,20 +158,6 @@ Cette page vous permet d'accéder rapidement aux ressources nécessaires pour ut
 body{
     margin:20px;
     font-family:Arial, sans-serif;
-    background:
-        linear-gradient(
-            135deg,
-            #020617 0%,
-            #111827 35%,
-            #172554 70%,
-            #1e40af 100%
-        );
-    min-height:100vh;
-    color:white;
-}
-body{
-    margin:20px;
-    font-family:Arial, sans-serif;
     background: linear-gradient(
         135deg,
         #0f172a 0%,
@@ -227,6 +214,13 @@ button{
 button:hover{
     transform:translateY(-3px);
     box-shadow:0 8px 25px rgba(37,99,235,0.6);
+}
+
+button:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
 }
         @media (max-width: 768px){
 
@@ -290,41 +284,36 @@ button:hover{
 
 @media (max-width:768px){
     .droite { text-align:left; line-height:1.6; }
-    .droite ol { padding-left:20px; }
 }
 </style>
+
 <button id="partager">
     📤 Partager le site
 </button>
 
 <script>
-    document.getElementById("partager").addEventListener("click", async () => {
-
-    if (navigator.share) {
-
-        await navigator.share({
-            title: "OPEN BOX",
-            text: "Téléchargez vos jeux et outils préférés.",
-            url: window.location.href
-        });
-
-    } else {
-
-        navigator.clipboard.writeText(window.location.href);
-
-        alert("Lien copié dans le presse-papiers !");
+document.getElementById("partager").addEventListener("click", async () => {
+    try {
+        if (navigator.share) {
+            await navigator.share({
+                title: "OPEN BOX",
+                text: "Découvrez OPEN BOX, un projet communautaire open source.",
+                url: window.location.href
+            });
+        } else {
+            await navigator.clipboard.writeText(window.location.href);
+            alert("Lien copié dans le presse-papiers !");
+        }
+    } catch (erreur) {
+        // Partage annulé par l'utilisateur ou copie impossible : on ignore.
+        console.warn("Partage non effectué :", erreur);
     }
-
-});
-document.getElementById("telecharger").addEventListener("click", function() {
-    window.open(" ", "_blank");
 });
 
 document.getElementById("emulateur").addEventListener("click", function() {
-    window.open("https://rpcs3.net/download", "_blank");
+    window.open("https://rpcs3.net/download", "_blank", "noopener,noreferrer");
 });
-
 </script>
 
-
 </body>
+</html>

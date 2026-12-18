@@ -1,3 +1,5 @@
+<!DOCTYPE html>
+<html lang="fr">
 <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +23,7 @@
             class="image-jeu"
         >
 
-        <button id="telecharger">
+        <button id="telecharger" disabled title="Lien temporairement désactivé">
             Télécharger GTA V
         </button>
 
@@ -40,8 +42,8 @@
 
             <br><br>
 
-            2. Téléchargez ensuite le fichier du jeu. Après le téléchargement,
-            extrayez également l'archive dans un dossier distinct.
+            2. Préparez ensuite votre jeu, que vous devez posséder légalement
+            (achat officiel), en suivant la documentation de l'émulateur.
 
             <br><br>
 
@@ -88,20 +90,6 @@
     text-shadow:0 0 10px rgba(147,197,253,0.8);
 }
 
-body{
-    margin:20px;
-    font-family:Arial, sans-serif;
-    background:
-        linear-gradient(
-            135deg,
-            #020617 0%,
-            #111827 35%,
-            #172554 70%,
-            #1e40af 100%
-        );
-    min-height:100vh;
-    color:white;
-}
 body{
     margin:20px;
     font-family:Arial, sans-serif;
@@ -162,6 +150,13 @@ button:hover{
     transform:translateY(-3px);
     box-shadow:0 8px 25px rgba(37,99,235,0.6);
 }
+
+button:disabled{
+    opacity:0.5;
+    cursor:not-allowed;
+    transform:none;
+    box-shadow:none;
+}
         @media screen and (max-width: 768px) {
 
     .conteneur{
@@ -206,13 +201,10 @@ button:hover{
 </style>
 
 <script>
-document.getElementById("telecharger").addEventListener("click", function() {
-    window.open("VOTRE_LIEN_DU_JEU", "_blank");
-});
-
 document.getElementById("emulateur").addEventListener("click", function() {
-    window.open("VOTRE_LIEN_EMULATEUR", "_blank");
+    window.open("https://rpcs3.net/download", "_blank", "noopener,noreferrer");
 });
 </script>
 
 </body>
+</html>
